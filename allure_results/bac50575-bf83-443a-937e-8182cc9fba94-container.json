@@ -1,0 +1,1 @@
+{"uuid": "2e6c4220-8e5e-4e18-8caf-6b21d1b1d570", "befores": [{"name": "srok", "status": "passed", "start": 1796323029393, "stop": 1796323029393}], "afters": [{"name": "srok::<lambda>", "start": 1796323031126}], "start": 1796323029393, "stop": 1796323031126}
