@@ -1,0 +1,1 @@
+{"uuid": "bad5fd87-d1de-4a58-8b6b-2cfa4a6052f2", "befores": [{"name": "metro_locator", "status": "passed", "start": 1796391951797, "stop": 1796391951797}], "afters": [{"name": "metro_locator::<lambda>", "start": 1796391953604}], "start": 1796391951797, "stop": 1796391953604}

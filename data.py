@@ -13,6 +13,49 @@ dropdowntext_six = "Самокат приезжает к вам с полной 
 dropdowntext_seven = "Да, пока самокат не привезли. Штрафа не будет, объяснительной записки тоже не попросим. Все же свои."
 dropdowntext_eight = "Да, обязательно. Всем самокатов! И Москве, и Московской области."
 
+dropdown_data = [
+    (
+        MainPage.DROPDOWN_ONE,
+        MainPage.TEXT_ONE,
+        dropdowntext_one
+    ),
+    (
+        MainPage.DROPDOWN_TWO,
+        MainPage.TEXT_TWO,
+        dropdowntext_two
+    ),
+    (
+        MainPage.DROPDOWN_THREE,
+        MainPage.TEXT_THREE,
+        dropdowntext_three
+    ),
+    (
+        MainPage.DROPDOWN_FOUR,
+        MainPage.TEXT_FOUR,
+        dropdowntext_four
+    ),
+    (
+        MainPage.DROPDOWN_FIVE,
+        MainPage.TEXT_FIVE,
+        dropdowntext_five
+    ),
+    (
+        MainPage.DROPDOWN_SIX,
+        MainPage.TEXT_SIX,
+        dropdowntext_six
+    ),
+    (
+        MainPage.DROPDOWN_SEVEN,
+        MainPage.TEXT_SEVEN,
+        dropdowntext_seven
+    ),
+    (
+        MainPage.DROPDOWN_EIGHT,
+        MainPage.TEXT_EIGHT,
+        dropdowntext_eight
+    )
+]
+
 order_button = [
         MainPage.ORDER_BUTTON_HEADER,
         MainPage.ORDER_BUTTON_BOTTOM

@@ -1,11 +1,10 @@
 import allure
 
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions
+from pages.base_page import BasePage
 
 
-class OrderPage:
+class OrderPage(BasePage):
 
     NAME_FIED = [By.XPATH, '//input[@placeholder="* Имя"]']
     SURNAME_FIELD = [By.XPATH, '//input[@placeholder="* Фамилия"]']
@@ -30,61 +29,50 @@ class OrderPage:
     GREY_BEZISHODNOST = [By.XPATH, '//*[@id="grey"]']
     DVOE_SUTOK = [By.XPATH, '//div[text()="двое суток"]']
 
-    def __init__(self, driver):
-        self.driver = driver
-
     @allure.step("Ожидание загрузки поля имя на странице")
     def wait_element_name_field(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.element_to_be_clickable(self.NAME_FIED))
-
-    @allure.step("Ввод значения в поле")
-    def enter_value(self, locator, value):
-        self.driver.find_element(*locator).send_keys(value)
+        self.wait_clickable_element(self.NAME_FIED)
 
     @allure.step("Клик на кнопку далее")
     def click_dalee(self):
-        self.driver.find_element(*self.BUTTON_DALEE).click()
+        self.click_element(self.BUTTON_DALEE)
 
     @allure.step("Клик на метро")
     def click_metro(self, locator):
-        self.driver.find_element(*locator).click()
+        self.click_element(locator)
 
     @allure.step("Ожидание загрузки поля аренды")
     def wait_rent_date_field(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.element_to_be_clickable(self.RENT_DATE_FIELD))
+        self.wait_clickable_element(self.RENT_DATE_FIELD)
 
     @allure.step("Клик на любое поле")
     def click_any_field(self, field):
-        self.driver.find_element(*field).click()
+        self.click_element(field)
 
     @allure.step("Клик на элемент календаря")
     def click_date(self, date):
-        self.driver.find_element(*date).click()
+        self.click_element(date)
 
     @allure.step("Клик на срок аренды в дропдауне")
     def click_rent_date(self, srok):
-        self.driver.find_element(*srok).click()
+        self.click_element(srok)
 
     @allure.step("Клик на чекбокс")
     def click_checkbox(self, checkbox):
-        self.driver.find_element(*checkbox).click()
+        self.click_element(checkbox)
 
     @allure.step("Клик на кнопку заказать")
     def click_order_button(self):
-        self.driver.find_element(*self.BUTTON_ORDER_SCOOTER).click()
+        self.click_element(self.BUTTON_ORDER_SCOOTER)
 
     @allure.step("Ожидание модалки подтверждения")
     def wait_confirm_modal_page(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.element_to_be_clickable(self.CONFIRM_BUTTON))
+        self.wait_clickable_element(self.CONFIRM_BUTTON)
 
     @allure.step("Клик на кнопку подтверждения")
     def click_confirm_button(self):
-        self.driver.find_element(*self.CONFIRM_BUTTON).click()
+        self.click_element(self.CONFIRM_BUTTON)
 
     @allure.step("Ожидание модалки успеха")
     def wait_success_modal_page(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.element_to_be_clickable(self.CHECK_STATUS_BUTTON))
-
-    @allure.step("Проверка отображения элемента")
-    def check_displayed_element(self, element):
-        return self.driver.find_element(*element).is_displayed()
+        self.wait_visible_element(self.CHECK_STATUS_BUTTON)
